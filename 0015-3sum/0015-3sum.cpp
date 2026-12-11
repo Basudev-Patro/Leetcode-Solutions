@@ -11,23 +11,27 @@ public:
             int k = n - 1;
 
             while(j < k){
-            int sum = nums[i] + nums[j] + nums[k];
-            if(sum < 0){
-                j++;
-            }
-            else if(sum > 0){
-                k--;
-            }
-            else{
-                vector<int> temp = {nums[i] , nums[j] , nums[k]};
-                ans.push_back(temp);
-                j++,k--;
-                while(j < k && nums[j] == nums[j - 1]) j++;
-                while(j < k && nums[k] == nums[k + 1]) k--;
+                int sum = nums[i] + nums[j] + nums[k];
+                
+                if(sum < 0){
+                    j++;
+                }
+
+                else if(sum > 0){
+                    k--;
+                }
+
+                else{
+                    vector<int> res = {nums[i],nums[j],nums[k]};
+                    ans.push_back(res);
+                    j++,k--;
+                    while(j < k && nums[j] == nums[j - 1]) j++;
+                    while(j < k && nums[k] == nums[k + 1]) k--;
+                }
                 
             }
         }
-        }
         return ans;
+
     }
 };
